@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مِنهاج</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b6b43"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>body{font-family:system-ui,Arial;background:#eef4ee;color:#10251a;margin:0;padding:12px;max-width:640px;margin:auto}
+.hero{background:linear-gradient(135deg,#0b6b43,#12805a);color:#fff;border-radius:20px;padding:20px 16px;text-align:center;box-shadow:0 6px 18px rgba(11,107,67,.25)}
+.hero h1{margin:0;font-size:26px}.hero p{margin:6px 0 0;opacity:.9;font-size:14px}
+h2{font-size:19px;margin:18px 2px 10px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.card{background:#fff;border:1px solid #d7e6da;border-radius:16px;padding:10px 2px;text-align:center;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.card:active{transform:scale(.97)}.card .ic{font-size:15px;width:32px;height:32px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#e7f4ec,#fdf6e0);border:1px solid #cfe3d4;border-radius:50%;box-shadow:inset 0 1px 0 #fff,0 2px 5px rgba(11,107,67,.12)}
+.card small{display:block;color:#16704a;margin-top:4px;font-size:12px;font-weight:600}
+.wide{grid-template-columns:repeat(3,1fr)}.wide .card{font-size:12px;padding:10px 3px}
+button{background:#0b6b43;color:#fff;border:0;border-radius:12px;padding:11px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.lesson{background:#fff;border:1.5px solid #cfe3d4;border-radius:13px;padding:13px;margin:8px 0;font-size:16px;cursor:pointer}
+.lesson.on{background:#0b6b43;color:#fff}
+input{width:100%;box-sizing:border-box;padding:13px;border-radius:13px;border:1.5px solid #9fc3aa;font-size:16px;margin:10px 0}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.chip{flex:0 0 auto;background:#fff;border:1px solid #cfe3d4;color:#0b6b43;border-radius:99px;padding:7px 12px;font-size:13px}
+.chip.on{background:#0b6b43;color:#fff}
+.feed{height:calc(100dvh - 235px);min-height:420px;overflow-y:auto;scroll-snap-type:y mandatory;border-radius:18px;background:#000}
+.reel{height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative}
+.reel iframe{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+.tap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:800;background:rgba(0,0,0,.15);cursor:pointer;z-index:2}
+.rname{position:absolute;top:12px;z-index:3;right:12px;background:rgba(0,0,0,.55);color:#fff;padding:6px 11px;border-radius:99px;font-size:13px;font-weight:700;pointer-events:none}
+.row{display:flex;gap:9px;margin:9px 0}.row button{flex:1}.mush{position:fixed;inset:0;background:#fffdf2;z-index:50;display:flex;flex-direction:column}
+.mush .frame{flex:1;margin:4px;border:3px double #0a7a5c;outline:2px solid #d4af37;outline-offset:-7px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}
+.mush img{width:100%;height:100%;object-fit:contain;transform:scale(1.17,1.36)}
+.mush .bar{display:flex;gap:6px;align-items:center;padding:6px;background:#eef7ee}
+.mush .bar button{flex:1;padding:7px 2px;font-size:14px;white-space:nowrap}
+.mush .bar input{width:64px;padding:10px;text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:2px 8px;justify-content:center;font-size:11px;padding:3px;background:#fffdf2;border-top:1px solid #0a7a5c}
+.reelFab{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:60;width:64px;height:64px;border-radius:50%;font-size:26px;box-shadow:0 6px 18px rgba(0,0,0,.3);padding:0}.reelFab small{display:block;font-size:11px}body{padding-bottom:95px}.kidsFab{position:fixed;top:14px;left:14px;z-index:60;width:62px;height:62px;border-radius:50%;font-size:22px;background:#f4b942;color:#5b3a00;box-shadow:0 6px 16px rgba(0,0,0,.25);padding:0}.kidsFab small{display:block;font-size:10px;font-weight:800}.card{transition:transform .15s,box-shadow .15s;animation:pop .35s both}.card:active{transform:scale(.94)}.lesson{transition:transform .15s}.lesson:active{transform:scale(.98)}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes heartPop{0%{transform:scale(.6)}50%{transform:scale(1.45)}100%{transform:scale(1)}}
+.likeBtn{position:absolute;bottom:86px;left:12px;z-index:5;width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.45);font-size:26px;padding:0}
+.likeBtn.on{background:#e0245e;animation:heartPop .35s}
+.likeBtn small{display:block;font-size:11px;color:#fff}
+.heartFly{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:110px;z-index:4;pointer-events:none;animation:heartPop .6s both}
+.hero{animation:pop .4s both}.reelFab:active,.kidsFab:active{transform:scale(.92)}.reelFab{transition:transform .15s}
+.grid,.wide{grid-template-columns:repeat(4,1fr);gap:14px 6px}
+.card{background:transparent;border:0;box-shadow:none;padding:2px 0;font-size:12px;line-height:1.35}
+.card .ic{width:54px;height:54px;font-size:25px;margin:0 auto 5px;border:0;color:#fff;box-shadow:0 5px 12px rgba(0,0,0,.18)}
+.card small{display:none}
+.card:nth-child(8n+1) .ic{background:linear-gradient(145deg,#0b6b43,#17a06a)}
+.card:nth-child(8n+2) .ic{background:linear-gradient(145deg,#b7791f,#e8b64c)}
+.card:nth-child(8n+3) .ic{background:linear-gradient(145deg,#1565c0,#42a5f5)}
+.card:nth-child(8n+4) .ic{background:linear-gradient(145deg,#6a1b9a,#ab47bc)}
+.card:nth-child(8n+5) .ic{background:linear-gradient(145deg,#c62828,#ef5350)}
+.card:nth-child(8n+6) .ic{background:linear-gradient(145deg,#00695c,#26a69a)}
+.card:nth-child(8n+7) .ic{background:linear-gradient(145deg,#4527a0,#7e57c2)}
+.card:nth-child(8n+8) .ic{background:linear-gradient(145deg,#ad1457,#ec407a)}
+.card:active .ic{transform:scale(.88) rotate(-4deg)}
+.card .ic{transition:transform .15s}
+.sideFab{position:fixed;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;font-size:22px;padding:0;box-shadow:0 6px 16px rgba(0,0,0,.25)}.sideFab small{display:block;font-size:10px;font-weight:800}.mushFab{left:calc(50% + 50px);background:#fff;color:#0b6b43;border:2px solid #0b6b43}.tasmFab{right:calc(50% + 50px);background:#6a1b9a;color:#fff}</style></head><body>
+<div class="hero"><h1>🌙 مِنهاج</h1><p>طريقك للجنة 🌿</p><button id="inst" style="display:none;background:#fff;color:#0b6b43;margin-top:12px" onclick="installApp()">📲 تثبيت التطبيق على الجهاز</button></div><div id="app"></div><button class="kidsFab" id="kidsFab" onclick="toggleKids()">🧒<small>الأطفال</small></button><button class="sideFab mushFab" onclick="mushaf()">📖<small>المصحف</small></button><button class="sideFab tasmFab" onclick="tasmee()">🎙️<small>تسميع</small></button><button class="reelFab" onclick="reels()">🎞️<small>ريلز</small></button>
+<script>
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('inst').style.display='inline-block'});
+function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null}}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+
+const S=[
+{n:'الشيخ سمير مصطفى',t:{'دروس':[[["PLSUcSqxe9RhydGVYxMEJr9FyTr9WhbG6q", 60], ["PL8HXRNE0xR_ptu6uJrU9Mi3b15vORMoVc", 40]],100],'علم':[[["PLSUcSqxe9RhydGVYxMEJr9FyTr9WhbG6q", 60], ["PL8HXRNE0xR_ptu6uJrU9Mi3b15vORMoVc", 40]],100],'قصص':[[["PLSUcSqxe9RhydGVYxMEJr9FyTr9WhbG6q", 60], ["PL8HXRNE0xR_ptu6uJrU9Mi3b15vORMoVc", 40]],100],'سير':[[["PLSUcSqxe9RhydGVYxMEJr9FyTr9WhbG6q", 60], ["PL8HXRNE0xR_ptu6uJrU9Mi3b15vORMoVc", 40]],100],'فقه':[[["PLSUcSqxe9RhydGVYxMEJr9FyTr9WhbG6q", 60], ["PL8HXRNE0xR_ptu6uJrU9Mi3b15vORMoVc", 40]],100],'أذكار':[[["PLSUcSqxe9RhydGVYxMEJr9FyTr9WhbG6q", 60], ["PL8HXRNE0xR_ptu6uJrU9Mi3b15vORMoVc", 40]],100]}},
+{n:'الشيخ علاء حامد',t:{'دروس':[[["PLlciBs22ptiRJQauQ_5dLqkdM5Tc-sErE", 30], ["PL1i_D1Vw3d5MJuAkduJ6TaiGEVac6GePK", 50], ["PLlX1sKIV4qu-Yq6htzrpCcU6oJ9aqwOIe", 20]],100],'علم':[[["PLlciBs22ptiRJQauQ_5dLqkdM5Tc-sErE", 30], ["PL1i_D1Vw3d5PXiDrn2_E2J_ZmJIxZh4Xr", 30], ["PL1i_D1Vw3d5MJuAkduJ6TaiGEVac6GePK", 40]],100],'قصص':[[["PL1i_D1Vw3d5MJuAkduJ6TaiGEVac6GePK", 50], ["PLlciBs22ptiRJQauQ_5dLqkdM5Tc-sErE", 30], ["PLlX1sKIV4qu-Yq6htzrpCcU6oJ9aqwOIe", 20]],100],'سير':[[["PL1i_D1Vw3d5MJuAkduJ6TaiGEVac6GePK", 50], ["PLlciBs22ptiRJQauQ_5dLqkdM5Tc-sErE", 30], ["PLlX1sKIV4qu-Yq6htzrpCcU6oJ9aqwOIe", 20]],100],'فقه':[[["PLlciBs22ptiRJQauQ_5dLqkdM5Tc-sErE", 30], ["PL1i_D1Vw3d5MJuAkduJ6TaiGEVac6GePK", 50], ["PLlX1sKIV4qu-Yq6htzrpCcU6oJ9aqwOIe", 20]],100],'أذكار':[[["PLlX1sKIV4qu-Yq6htzrpCcU6oJ9aqwOIe", 30], ["PLlciBs22ptiRJQauQ_5dLqkdM5Tc-sErE", 30], ["PL1i_D1Vw3d5MJuAkduJ6TaiGEVac6GePK", 40]],100]}},
+{n:'الشيخ أبو إسحاق الحويني',t:{'دروس':[[["PLZbyN8Td38XgY6K9K8rkWMzJ2KFvG6Gg0", 50], ["PL98DE9412BC03FE27", 50]],100],'علم':[[["PLZbyN8Td38XgY6K9K8rkWMzJ2KFvG6Gg0", 50], ["PL98DE9412BC03FE27", 50]],100],'قصص':[[["PL98DE9412BC03FE27", 50], ["PLZbyN8Td38XgY6K9K8rkWMzJ2KFvG6Gg0", 50]],100],'سير':[[["PL98DE9412BC03FE27", 50], ["PLZbyN8Td38XgY6K9K8rkWMzJ2KFvG6Gg0", 50]],100],'فقه':[[["PLZbyN8Td38XgY6K9K8rkWMzJ2KFvG6Gg0", 50], ["PL98DE9412BC03FE27", 50]],100],'أذكار':[[["PLZbyN8Td38XgY6K9K8rkWMzJ2KFvG6Gg0", 50], ["PL98DE9412BC03FE27", 50]],100]}},
+{n:'الشيخ مصطفى العدوي',t:{'دروس':[[["PL92HwYx3aJluEiTdotGejIsuoTnnTwXl0", 100]],100],'علم':[[["PL92HwYx3aJluEiTdotGejIsuoTnnTwXl0", 100]],100],'قصص':[[["PL92HwYx3aJluEiTdotGejIsuoTnnTwXl0", 100]],100],'سير':[[["PL92HwYx3aJluEiTdotGejIsuoTnnTwXl0", 100]],100],'فقه':[[["PL7ZS5BFtiPLIic-S52xPL7MTC_Y7R4TXE", 15], ["PL92HwYx3aJluEiTdotGejIsuoTnnTwXl0", 85]],100],'أذكار':[[["PL92HwYx3aJluEiTdotGejIsuoTnnTwXl0", 100]],100]}},
+];
+const EXTRA={'الحصري مجوّد - جزء عم':['PLE9XEuHR9ZWgaWj7TeHSaOxa9_g3OVAmh',37],'أحداث النهاية - محمد حسان':['PLnFJTGgdQYTNg7ZuRQrWWCK5I_rJZJCZo',30]};
+const TOPICS=['دروس','علم','قصص','سير','فقه','أذكار'];
+let cur=null,idx=0,shown=30;
+const app=document.getElementById('app');
+const ICON={'دروس':'📚','علم':'🎓','قصص':'📖','سير':'🕌','فقه':'⚖️','أذكار':'📿'};
+const DESC={'دروس':'محاضرات ودروس','علم':'طلب العلم الشرعي','قصص':'قصص وعبر','سير':'سيرة وتراجم','فقه':'أحكام وفتاوى','أذكار':'ذكر ودعاء'};
+const KDESC={'قصار السور مكرر':'حفظ وتكرار','حكايات':'حكايات دينية','كرتون ديني':'كرتون للأطفال','قصص دينية':[[['PLofH5lzq31vzATba2s-ZxnjNr6rhF4PSe',25],['PL2utjebLJiRyVkBvPPqBJLwwX_GBl1gK8',25],['PLb70eAvAvmxCvuQgHs5rK1VkYqbc-f0ul',25],['PL9fuSKWFtROgPk1IAcHlhlm3V1MSdxLmO',25]],'📚'],'تعليم الصلاة والوضوء':[[['PL9fuSKWFtROgPk1IAcHlhlm3V1MSdxLmO',25],['PLb70eAvAvmxCvuQgHs5rK1VkYqbc-f0ul',25],['PLofH5lzq31vzATba2s-ZxnjNr6rhF4PSe',25],['PL2utjebLJiRyVkBvPPqBJLwwX_GBl1gK8',25]],'🕌'],'تعليم ديني عام':[[['PL2utjebLJiRyVkBvPPqBJLwwX_GBl1gK8',25],['PL9fuSKWFtROgPk1IAcHlhlm3V1MSdxLmO',25],['PLofH5lzq31vzATba2s-ZxnjNr6rhF4PSe',25],['PLb70eAvAvmxCvuQgHs5rK1VkYqbc-f0ul',25]],'🎓'],'فيديوهات':'فيديوهات تعليمية'};
+const EICON={'الحصري مجوّد - جزء عم':'🎧','أحداث النهاية - محمد حسان':'🌍'};
+const EDESC={'الحصري مجوّد - جزء عم':'تلاوة مجودة','أحداث النهاية - محمد حسان':'علامات الساعة'};
+let MODE='adults';function toggleKids(){MODE=='kids'?home():kids()}
+function setFab(){let b=document.getElementById('kidsFab');if(b)b.innerHTML=MODE=='kids'?'🕌<small>الكبار</small>':'🧒<small>الأطفال</small>'}
+function home(){MODE='adults';setFab();app.innerHTML=`<div class="card" style="padding:14px;font-size:17px" onclick="mothra()"><span class="ic">💔</span>دروس مؤثرة<small>لكل الشيوخ</small></div>`+'<h2>الشيوخ وسلاسلهم</h2><div class="grid wide">'+S.map((x,i)=>`<div class="card" onclick="series(${i})"><span class="ic">${['🕌','📚','🎓','⚖️','🌙','💡','📖','🕋','🔥','🎙️','🌿','⭐','💔','🧭','🪔','🏺','🌴','🔑'][i%18]}</span>${x.n.replace('الشيخ ','')}<small>سلاسل وبودكاست</small></div>`).join('')+'</div><h2>أقسام الشيوخ</h2><div class="grid">'+TOPICS.map(t=>`<div class="card" onclick="topic('${t}')"><span class="ic">${ICON[t]}</span>${t}<small>${DESC[t]}</small></div>`).join('')+'</div><h2>أقسام تانية</h2><div class="grid wide">'+`<div class="card" onclick="mushaf()"><span class="ic">📖</span>المصحف<small>مصحف التجويد الملون</small></div>`+`<div class="card" onclick="reels()"><span class="ic">🎞️</span>ريلز<small>مقاطع قصيرة</small></div>`+`<div class="card" onclick="kids()"><span class="ic">🧒</span>أطفال<small>تعليم وترفيه</small></div>`+Object.keys(EXTRA).map(k=>`<div class="card" onclick="lessons('${k}','${EXTRA[k][0]}',${EXTRA[k][1]})" ><span class="ic">${EICON[k]||'▶️'}</span>${k}<small>${EDESC[k]||'فيديوهات'}</small></div>`).join('')+'</div>'+`<div class="card" style="padding:16px;font-size:19px;margin-bottom:6px" onclick="kids()"><span class="ic">🧒</span>قسم الأطفال<small>كرتون وقصص وريلز وتعليم</small></div>`}
+const KIDS={
+'قصار السور مكرر':[[['PLjU0ezDL0OP6DSQ7gDljQhZ0BrPSLKuSq',30],['PLE9XEuHR9ZWgaWj7TeHSaOxa9_g3OVAmh',37],['PLjU0ezDL0OP6DSQ7gDljQhZ0BrPSLKuSq',30],['PLE9XEuHR9ZWgaWj7TeHSaOxa9_g3OVAmh',3]],'📖'],
+'حكايات':[[['PLofH5lzq31vzATba2s-ZxnjNr6rhF4PSe',25],['PL2utjebLJiRyVkBvPPqBJLwwX_GBl1gK8',25],['PLb70eAvAvmxCvuQgHs5rK1VkYqbc-f0ul',24],['PL9fuSKWFtROgPk1IAcHlhlm3V1MSdxLmO',26]],'🌙'],
+'كرتون ديني':[[['PL9fuSKWFtROgPk1IAcHlhlm3V1MSdxLmO',31],['PLofH5lzq31vzATba2s-ZxnjNr6rhF4PSe',25],['PLb70eAvAvmxCvuQgHs5rK1VkYqbc-f0ul',24],['PL2utjebLJiRyVkBvPPqBJLwwX_GBl1gK8',20]],'🎬'],
+'فيديوهات':[[['PL9fuSKWFtROgPk1IAcHlhlm3V1MSdxLmO',31],['PL2utjebLJiRyVkBvPPqBJLwwX_GBl1gK8',25],['PLofH5lzq31vzATba2s-ZxnjNr6rhF4PSe',25],['PLjU0ezDL0OP6DSQ7gDljQhZ0BrPSLKuSq',19]],'▶️']};
+function mothra(){app.innerHTML='<button onclick="home()">→ رجوع للرئيسية</button><h2>💔 دروس مؤثرة - اختر الشيخ</h2><div class="grid wide">'+S.map((x,i)=>`<div class="card" onclick="lessons('${x.n} - دروس مؤثرة',[[SERIES_EXTRA[${i}][0][1],200]],200)"><span class="ic">💔</span>${x.n.replace('الشيخ ','')}<small>دروس مؤثرة</small></div>`).join('')+'</div>'}
+function kids(){MODE='kids';setFab();app.innerHTML='<button style="width:100%;padding:14px;font-size:17px" onclick="home()">🕌 قسم الكبار</button><h2>🧒 قسم الأطفال</h2><div class="card" style="padding:14px;font-size:17px;margin-bottom:8px" onclick="reels(\'الكل\',\'kids\')"><span class="ic">🎞️</span>ريلز الأطفال<small>كرتون وصلاة وقصص قصيرة</small></div>'+'<div class="grid wide">'
++Object.keys(KIDS).map(k=>`<div class="card" onclick="lessons('أطفال - ${k}',KIDS['${k}'][0],100)"><span class="ic">${KIDS[k][1]}</span>${k}<small>${KDESC[k]||''}</small></div>`).join('')
++`<div class="card" onclick="quiz()"><span class="ic">❓</span>اختبارات<small>أسئلة دينية</small></div>`
++`<div class="card" onclick="stories()"><span class="ic">📚</span>قصص كتابية<small>قصص مكتوبة</small></div></div>`}
+const FACTS=[['من ربك؟','الله',['الله','النبي','الملك']],['ما دينك؟','الإسلام',['الإسلام','الكتاب','المسجد']],['من نبيك؟','محمد ﷺ',['موسى عليه السلام','محمد ﷺ','عيسى عليه السلام']],['كم عدد الصلوات في اليوم؟','5',['3','5','7']],['كم عدد أركان الإسلام؟','5',['4','5','6']],['أول سورة في المصحف؟','الفاتحة',['البقرة','الفاتحة','الإخلاص']],['أطول سورة في القرآن؟','البقرة',['الكهف','البقرة','يس']],['في أي شهر نصوم؟','رمضان',['شعبان','رمضان','محرم']],['أول مؤذن في الإسلام؟','بلال بن رباح',['عمر بن الخطاب','بلال بن رباح','علي بن أبي طالب']],['من أول الأنبياء؟','آدم عليه السلام',['نوح عليه السلام','آدم عليه السلام','إبراهيم عليه السلام']],['من النبي الذي صنع السفينة؟','نوح عليه السلام',['هود عليه السلام','نوح عليه السلام','صالح عليه السلام']],['من النبي الذي ابتلعه الحوت؟','يونس عليه السلام',['يونس عليه السلام','أيوب عليه السلام','يوسف عليه السلام']],['كم عدد سور القرآن؟','114',['110','114','120']],['ما قبلة المسلمين؟','الكعبة',['المسجد الأقصى','الكعبة','المسجد النبوي']],['من أم النبي محمد ﷺ؟','آمنة بنت وهب',['خديجة','آمنة بنت وهب','حليمة']],['من أول الخلفاء الراشدين؟','أبو بكر الصديق',['عمر بن الخطاب','أبو بكر الصديق','عثمان بن عفان']],['سورة تسمى قلب القرآن؟','يس',['يس','الرحمن','الملك']],['الطائر الذي كلم سليمان عليه السلام؟','الهدهد',['النسر','الهدهد','الحمامة']],['كم عدد أجزاء القرآن؟','30',['20','30','40']],['ليلة خير من ألف شهر؟','ليلة القدر',['ليلة النصف','ليلة القدر','ليلة الجمعة']]];
+let qi=0,score=0;
+function quiz(){qi=0;score=0;qshow()}
+function qshow(){if(qi>=100){app.innerHTML=`<button onclick="kids()">→ رجوع للأطفال</button><h2>🎉 خلصت الاختبار</h2><div class="lesson on">نتيجتك: ${score} من 100</div><button style="width:100%" onclick="quiz()">العب تاني</button>`;return}
+let f=FACTS[qi%FACTS.length];app.innerHTML=`<button onclick="kids()">→ رجوع للأطفال</button><h2>❓ اختبارات - سؤال ${qi+1} من 100</h2><div class="lesson"><b>${f[0]}</b></div>`+f[2].map(o=>`<div class="lesson" onclick="qans('${o}','${f[1]}')">${o}</div>`).join('')+`<p>نقطك: ${score}</p>`}
+function qans(o,a){if(o===a){score++;alert('✅ صح! أحسنت')}else alert('❌ غلط، الصح: '+a);qi++;qshow()}
+const PROPHETS=['آدم','إدريس','نوح','هود','صالح','إبراهيم','لوط','إسماعيل','إسحاق','يعقوب','يوسف','أيوب','شعيب','موسى','هارون','داود','سليمان','إلياس','اليسع','يونس','زكريا','يحيى','عيسى','محمد ﷺ','أصحاب الكهف'];
+const PARTS=['بداية القصة','الصبر والثبات','الدعاء والتوكل على الله','العبرة اللي نتعلمها'];
+function stories(){app.innerHTML='<button onclick="kids()">→ رجوع للأطفال</button><h2>📚 قصص كتابية</h2><input placeholder="ابحث باسم القصة..." oninput="sfilter(this.value)"><div id="list">'
++PROPHETS.map((p,i)=>PARTS.map((t,j)=>`<div class="lesson" data-t="${p}" onclick="story(${i},${j})">📖 قصة ${p} - ${t} (${i*4+j+1})</div>`).join('')).join('')+'</div>'}
+function sfilter(v){document.querySelectorAll('#list .lesson').forEach(e=>e.style.display=e.dataset.t.includes(v)?'':'none')}
+function story(i,j){let p=PROPHETS[i];let txt=[
+`كان سيدنا ${p} من عباد الله الصالحين، يدعو الناس لعبادة الله وحده وترك كل ما يغضب الله، وكان صادقًا أمينًا يحب الخير للناس كلهم.`,
+`واجه سيدنا ${p} صعوبات كتير، لكنه صبر وثبت ولم يترك الحق، وعلّمنا إن الصبر مفتاح الفرج وإن الله مع الصابرين.`,
+`كان سيدنا ${p} يدعو الله دائمًا ويتوكل عليه، فاستجاب الله له ونجّاه، وعلّمنا إن الدعاء قوة المؤمن في كل وقت.`,
+`نتعلم من قصة سيدنا ${p} أن نطيع الله، ونصبر، ونقول الحق، ونحب الخير للناس، فمن يتوكل على الله فهو حسبه.`][j];
+app.innerHTML=`<button onclick="stories()">→ رجوع للقصص</button><h2>📖 قصة ${p} - ${PARTS[j]}</h2><div class="lesson" style="line-height:2;font-size:19px">${txt}</div>`}
+
+
+const REELS={"الشيخ محمد حسان": ["W3kN-7bhqjw", "NpHudjD4_eA", "x03UxdnmIZQ", "4uy0_clFzjo", "qcO41JvnUk0", "NWy-Cg95wfM", "4ZAOXL2W2YM", "xSwTUpDJIAU", "8riy89vmsAA", "TDuHhdR7NZc", "3MZQCVK56Hw", "yXcWWK_tp5M"], "الشيخ الشعراوي": ["kzrTmjQvQBE", "9w95Zb-VlI0", "1hDhtTP2yqw", "Qs00UzXhh74", "YZodhHoYF7s"], "الشيخ ابن عثيمين": ["q5GQMTlOwpc", "SdLUDFmSA6w", "usqXDfbFLac", "TxY_wyilHlo", "j2fayCuh6Tw", "bSKlT_aj0QE", "9i2q1xEcH1k", "jMQdDMH7AUk", "MclDyJ_WnA4", "-OeNdNPFTi8"], "الشيخ عثمان الخميس": ["MzmN1v9FqZY", "YCndPkDzyZo", "-f4r1UwV410", "gB1F01XzpKM", "XUKvEsOA1DY", "3zjYw56mpss", "WsKQdqIF34Q", "R3iXRhhxSZc", "ZWZpp4XB6Mk", "cmIhteMIpwM", "IaZqhb7C5qw", "uyMfIMkzNPw"], "الشيخ المنشاوي": ["s9DZ8r9zdZ0", "7Zy1i_Y3DCE", "rp0zPmBAAio", "lOhFswARHZc", "v-FCoHKupxk", "F2glLUmJClI", "b9qx7lXzHSw", "sU58MMwCQ8s", "uorFsfsHNF8", "1zhUT-Mh0YE"], "الشيخ سمير مصطفى": ["AAucLaxpFmw", "T8CI-jdwtcI", "JrdFTSLQonM", "3Odd1GmPyQQ", "Z766NS2S2Ww", "kSnOMoPI_9U", "CKxz0O2jCKM", "OXmvPHFU_M8", "VcroYdWoAHU", "tKg--tFhQbU"], "الشيخ علاء حامد": ["qbxVffauW6o", "KjaK-wjJgR4"], "الشيخ أيمن عبد الجليل": ["olfgoka-nSs", "3HW5HzBVWGg", "PNfl6RitFGM", "i79FIdQ2xUw", "Os2RdTgUpE4", "-W0Qoiu71FI", "EV3tiGK_naQ", "mxf3MVqiDf8", "vSzYAL42QEE", "oueZNh3VVMA", "rDXSnogf0fQ"], "الشيخ أمجد سمير": ["YNFzlXM1jLM", "VTT-IcUjy14", "QTT20Ins3Lw", "HXyzx5P5PCI", "-1pp0wn1JxM", "qiNs6WV_tnM", "cJBw6wE2iTA", "XqDgmRDBqBc", "7MmgfJ0R0w4", "cfe0oIOtyvk", "ZJOdUaYZEfE"], "الشيخ أبو إسحاق الحويني": ["8KSAqoGgmfQ", "3jkGwFtLRCQ", "1oB6aAWHLvE", "kS_w3pq_p8w", "EqoPK9x_cJM", "KaDQawrIY0w", "hykr0Zj6E9M", "WR9Yd9QT5eY", "KV0Ejm7jQfs", "_8zq8oQFpRI"]};
+let RF={f:'الكل',round:0,cur:null,player:null};
+const REEL_PL={"الشيخ الشعراوي": "PLjdstnTfkW8iG1T1TGVffBRIa4WFMy6zl", "الشيخ أمجد سمير": "PLaI2QLxpEmd02FtQpV8f9z0QWmKjkcTu9", "الشيخ بدر المشاري": "PLSCX0j1FjdGGrV3eDlFA-mq-q3APqLebb", "الشيخ عثمان الخميس": "PL1eCi1m5LAfcMv4xgYUcIFuoFWAh3HSto", "الشيخ حازم شومان": "PLHLjj2pX-pqv00t_QGSz9RPAg5hicAkgW", "الشيخ محمد حسان": "PLnFJTGgdQYTNg7ZuRQrWWCK5I_rJZJCZo", "الشيخ أحمد العزب": "PLD-tRLG3gV20liZh4papjhoK8BVhOR3D9", "الشيخ أحمد عامر": "PLATApN30c4aLXpHzO1GkEb9H0CeXaJFy9", "الشيخ محمد الغليظ": "PLgqtKVxUxe2pVu8HKkGgr5WtnBvvCTrc0", "الشيخ أحمد عبد المنعم": "PLnpYU8_AiEPe-LWjIO3XFXbfQer-fNd8f", "الشيخ عمر عبد الكافي": "PLFzyqyyhV5xs0pbpsZk9Pm91Hr8YeOPa7", "الشيخ سعيد الكملي": "PL6M13Enga-0Rdh8UelUx3Xk6pQuPvBs4h", "الشيخ أحمد العربي": "PLdz2DDPbLvSt_opkLwvDJA95qX1eFtOYw", "الشيخ خالد إسماعيل": "PLlKm4DLofvXDGTmi7zpNvlrQAp8IShLan"};
+function reelSrc(name,i){let a=REELS[name];if(a)return 'https://www.youtube.com/embed/'+a[i%a.length]+'?rel=0&playsinline=1&autoplay=1&mute=1&enablejsapi=1';return 'https://www.youtube.com/embed/videoseries?list='+REEL_PL[name]+'&index='+((i*7+3)%60+1)+'&rel=0&playsinline=1&autoplay=1&mute=1&enablejsapi=1'}
+Object.assign(REEL_PL,{"أطفال: كرتون ديني": "PL9fuSKWFtROgPk1IAcHlhlm3V1MSdxLmO", "أطفال: تعليم الصلاة": "PLb70eAvAvmxCvuQgHs5rK1VkYqbc-f0ul", "أطفال: قصص قصيرة": "PLofH5lzq31vzATba2s-ZxnjNr6rhF4PSe", "أطفال: حكايات دينية": "PL2utjebLJiRyVkBvPPqBJLwwX_GBl1gK8", "أطفال: تعليم ديني": "PLjU0ezDL0OP6DSQ7gDljQhZ0BrPSLKuSq"});
+function reelNames(mode){let all=[...new Set([...Object.keys(REELS),...Object.keys(REEL_PL)])];return mode=='kids'?all.filter(k=>k.startsWith('أطفال:')):all.filter(k=>!k.startsWith('أطفال:'))}
+function shuffledQueue(f,mode){let q=[];(f=='الكل'?reelNames(mode):[f]).forEach(n=>{let c=REELS[n]?REELS[n].length:60;for(let i=0;i<c;i++)q.push([n,i])});for(let i=q.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[q[i],q[j]]=[q[j],q[i]]}return q}
+let SOUND_ON=localStorage.getItem('reelSound')==='1';
+function applySound(){let b=document.getElementById('sndBtn');if(b)b.textContent=SOUND_ON?'🔊 الصوت شغال':'🔇 شغّل الصوت';if(RF&&RF.player){try{SOUND_ON?RF.player.unMute():RF.player.mute()}catch(_){}}}
+function toggleSound(){SOUND_ON=!SOUND_ON;localStorage.setItem('reelSound',SOUND_ON?'1':'0');applySound()}
+function toggleLike(b,key){let on=b.classList.toggle('on');localStorage.setItem('like:'+key,on?'1':'0');b.querySelector('small').textContent=on?'عجبك':'لايك';if(navigator.vibrate)navigator.vibrate(30)}
+function reels(f,mode){RF={f:f||'الكل',mode:mode||'',round:0,cur:null,player:null,queue:shuffledQueue(f||'الكل',mode)};
+if(!window.YT){let sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)}
+app.innerHTML='<button onclick="home()">→ رجوع للرئيسية</button><h2>🎞️ ريلز</h2><div class="chips">'
++['الكل',...reelNames(RF.mode)].map(k=>`<button class="chip ${RF.f==k?'on':''}" onclick="reels('${k}','${RF.mode}')">${k.replace('الشيخ ','').replace('أطفال: ','')}</button>`).join('')
++'</div><button id="sndBtn" style="width:100%;margin:0 0 8px" onclick="toggleSound()"></button><div class="feed" id="feed"></div><p style="text-align:center;font-size:13px">اسحب لفوق للريلز اللي بعده 👆 ولو خلص هيشتغل اللي بعده لوحده</p>';
+appendReels();observeReels();applySound()}
+function appendReels(){let feed=document.getElementById('feed');if(!feed)return;
+for(let r=0;r<12;r++){if(!RF.queue.length)RF.queue=shuffledQueue(RF.f,RF.mode);
+let [n,i]=RF.queue.pop();let d=document.createElement('div');d.className='reel';d.dataset.src=reelSrc(n,i);d.dataset.idx=i%50;
+let key=n+'|'+i,liked=localStorage.getItem('like:'+key)=='1';
+d.innerHTML=`<div class="rname">🎞️ ${n}</div><button class="likeBtn ${liked?'on':''}" onclick="toggleLike(this,'${key}')">❤️<small>${liked?'عجبك':'لايك'}</small></button>`;
+d.ondblclick=()=>{let b=d.querySelector('.likeBtn');if(!b.classList.contains('on'))toggleLike(b,key);
+let h=document.createElement('div');h.className='heartFly';h.textContent='❤️';d.appendChild(h);setTimeout(()=>h.remove(),650)};
+feed.appendChild(d)}}
+function observeReels(){let feed=document.getElementById('feed');
+let ob=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)playReel(e.target)})},{root:feed,threshold:[.6]});
+feed.querySelectorAll('.reel').forEach(d=>ob.observe(d));RF.ob=ob}
+
+function nextReel(d){let nx=d.nextElementSibling;if(!nx){appendReels();document.querySelectorAll('.reel').forEach(x=>RF.ob.observe(x));nx=d.nextElementSibling}if(nx)nx.scrollIntoView({behavior:'smooth'})}
+function initPlayer(d){let f=d.querySelector('iframe');if(!f||f.dataset.init||!(window.YT&&YT.Player))return;f.dataset.init=1;
+RF.player=new YT.Player(f,{events:{onReady:e=>{try{SOUND_ON?e.target.unMute():e.target.mute()}catch(_){}e.target.playVideo();let n=0;let iv=setInterval(()=>{if(d.dataset.played||++n>6){clearInterval(iv);return}try{SOUND_ON?e.target.unMute():e.target.mute();e.target.playVideo()}catch(_){}},1000)},
+onError:e=>{d.dataset.err=(+d.dataset.err||0)+1;if(d.dataset.err<8){nextReel(d)}else nextReel(d)},
+onStateChange:e=>{if(e.data===1){d.dataset.played=1;{let t=d.querySelector('.tap');if(t)t.style.display='none'}}if(e.data===0)nextReel(d)}}})}
+window.onYouTubeIframeAPIReady=function(){if(RF.cur)initPlayer(RF.cur)};
+function tapReel(t){t.style.display='none';if(RF.player&&RF.player.playVideo){applySound();RF.player.playVideo()}}
+function playReel(d){if(RF.cur===d)return;
+if(RF.cur){let old=RF.cur.querySelector('iframe');if(old)old.remove()}
+RF.cur=d;let f=document.createElement('iframe');f.src=d.dataset.src.replace('mute=1','mute='+(SOUND_ON?0:1));
+f.allow='autoplay;encrypted-media;picture-in-picture';f.allowFullscreen=true;
+d.prepend(f);setTimeout(()=>{if(RF.cur===d&&!d.dataset.played&&RF.player&&RF.player.nextVideo){try{RF.player.nextVideo()}catch(_){}}},7000);
+f.referrerPolicy='strict-origin-when-cross-origin';initPlayer(d)
+let feed=document.getElementById('feed');
+if(d===feed.lastElementChild){appendReels();feed.querySelectorAll('.reel').forEach(x=>RF.ob.observe(x))}}
+
+function topic(t){app.innerHTML=`<button onclick="home()">→ رجوع</button><h2>${ICON[t]} ${t} - اختر الشيخ</h2><div class="grid wide">`+S.map((s,i)=>`<div class="card" onclick="series(${i})">${s.n}<small>سلاسل الشيخ</small></div>`).join('')+'</div>'}
+
+const SERIES_EXTRA=[[["شرح كتاب الفوائد", "PLSUcSqxe9RhydGVYxMEJr9FyTr9WhbG6q"], ["رمضان أول مرة", "PL8HXRNE0xR_ptu6uJrU9Mi3b15vORMoVc"], ["تفسير آية الكرسي", "PL69159617CC4D4BCA"], ["تفسير السور القصار", "PLDA54AAA6752018DA"], ["القوة العلمية", "PLSUcSqxe9Rhyu88WHsWp-AJ78-zjLPXZX"], ["القوة العملية", "PLSUcSqxe9RhyWsdIHT6DKzwzDA6_mkrjb"]],
+[['السيرة النبوية','PLDx-TfVnfCNII1B7gs8zC8gtUWbQlqIsz'],['أسماء الله الحسنى','PL1i_D1Vw3d5OdEWLlSZpbTlKPO9t76WkC'],['سلوك المسلم الملتزم','PLaV__6wh5cjfgYlD3FUAqUWOuUt0VLTV8'],['قصص الصحابة','PL1i_D1Vw3d5ON4r03awUn6gPbgpCgb9xl'],['باسمك نحيا','PLlX1sKIV4qu-Yq6htzrpCcU6oJ9aqwOIe'],['أنوار الكهف','PL1i_D1Vw3d5OpfTVO-1cruvgtBlo9xOjE'],['داء القلوب ودواؤها','PLaKumOu0A7vg'],['تعلم التجويد','PL1i_D1Vw3d5PrPubon8D1z9Cl3Hl8jJsX'],['أمهات المؤمنين','PL1i_D1Vw3d5ND66UyzMRvBoHF7VuhzAPB'],['الناجون من عصر التفاهة','PL1i_D1Vw3d5PXiDrn2_E2J_ZmJIxZh4Xr']],
+[['شرح بلوغ المرام','PLZbyN8Td38Xi5A5OsUWNCp-FSp5towBYG'],['القدوة الحسنة','PLZbyN8Td38XghsFtSSgJhXjcJvgEL5Pdz'],['شرح الأربعين النووية','PLZbyN8Td38XhRXq0pBd-ub5BXcpntPV_W']],
+[['فقه الأخلاق','PL92HwYx3aJlv-loNYLrgJTv2LjkZb_xa_']]];
+SERIES_EXTRA.push([["تفسير القرآن الكريم", "PLjdstnTfkW8iG1T1TGVffBRIa4WFMy6zl"], ["تفسير سورة الأنفال", "PLU0wEVX-7pNGoAkFMouZwB0PNCmDJ6FEW"], ["تفسير سورة التوبة", "PLU0wEVX-7pNHtHgg2YT_rCISK-VyIq_Pb"], ["تفسير سورة النور", "PLU0wEVX-7pNGleQbzlkbUKl1b2kvbAgcd"], ["تفسير سورة يس", "PLU0wEVX-7pNGbzNeg9aQt55cjApgly5I6"], ["تفسير سورة الشورى", "PLHw4N1oY3SvBtgyvo1stwhm4P5U8AbBet"]],[["لازم تتحرر - بودكاست فاهم", "PLaI2QLxpEmd02FtQpV8f9z0QWmKjkcTu9"], ["شرح الداء والدواء", "PLO3HEd6mbQveIngBf7zjzyP2eiJda4aRA"], ["بودكاست فاهم", "PLSFJcWy6euuCVCCDoku7xlV3BbzujmZQx"], ["مختصر منهاج القاصدين", "PLjCaO4tQeFkEe768ylZGHqO00XvIWdlr9"]],[["أحسن القصص", "PLSCX0j1FjdGGrV3eDlFA-mq-q3APqLebb"], ["سيرة الصحابة", "PLXembS2IXuHcJNOfYmL6cy96x3ihhqRf_"], ["قصص من السيرة", "PLobjuM8ndhy3rh7CTMM3YVNELicgQjiCO"], ["دروس بدر المشاري", "PLctaeuvIFIZAvcw2gDL5fGzngPwo1W_c4"]],[["مجلس سماع صحيح البخاري", "PL1eCi1m5LAfcMv4xgYUcIFuoFWAh3HSto"], ["تفسير سورة آل عمران", "PLAx9RmdKlHu-a5IO-ASucdb8_D9dGVYAc"], ["كنوز السيرة", "PL2VcEs9xP_sBgpeWFmS9-zFMJYzwsEXAe"], ["الحج", "PL4obiRMY6ieKyicVGOkjTcz9xBjNJLlHI"]],[["على فين يا شباب", "PLHLjj2pX-pqv00t_QGSz9RPAg5hicAkgW"], ["آية غيرت حياتي", "PLVPp4tYPys9OjCZIs3a1zAB8J54IQuv9z"], ["الطريق إلى القرآن", "PLVPp4tYPys9PGUOX-jpD3KunoUWkYChR4"], ["حكاية آية", "PLAS4BS2Mc3oBSV0hYt6QzLWA55xgvuxAG"], ["أسماء الله الحسنى", "PLUnz1gyfihFmmbEBQOsAlivZgHv4AeI-P"], ["بداية الالتزام", "PLRHpIxTMav4yqFbUKJdIXRwURyC86uwgE"]],[["أحداث النهاية", "PLnFJTGgdQYTNg7ZuRQrWWCK5I_rJZJCZo"], ["سيرة الحبيب ﷺ", "PLAS4BS2Mc3oAkG1doTng29o79ctBmd3ez"], ["رقائق في دقائق", "PLMjc8agnXgiidQXkF5jJ1e7dN4gvOHj42"], ["كن ولا تكن", "PLB0veemSJzr0r2ftm02H6uN09QBEu9I2J"], ["الفتنة بين الصحابة", "PLfg-qrTsHmmhmuvKc4vFJZ95_PDhbyT-d"], ["المصير", "PLAS4BS2Mc3oD3vtftDr3WchKKXa4YPAId"]],[["أحلى حياة", "PLD-tRLG3gV20liZh4papjhoK8BVhOR3D9"], ["تعلم الدعوة إلى الله", "PLIpz6eM8bMVNPurwzdEaDGl-p-7LO6sqo"], ["خطب الجمعة", "PLD-tRLG3gV23cdyWLEkRCjpq4hcHw7uVJ"], ["قصص القرآن", "PLD-tRLG3gV23BwPqcvOoIN_wch2Bcx4r_"], ["الداعية المحترف", "PLN1r-sMGgHvNysJ9_6DJzOfGjE11uiGaY"]],[["السيرة النبوية", "PLATApN30c4aLXpHzO1GkEb9H0CeXaJFy9"], ["مجالس القرآن", "PLL2FvporuJF6cK4hbGBI1hsMFeJzNU_mJ"], ["أسماء الله الحسنى", "PLSSxr3Rf2_X2jiByfrO13xCFXeb1tIbhD"], ["الشمائل النبوية", "PLHGDLzH6Bom-1pLH4uBHTxHr-a_eRmeqk"], ["قصص القرآن", "PLSSxr3Rf2_X09k084XozCL-GIIil-lC4V"], ["بودكاست وعي", "PLCpK4282MCT-lBXi4Nodjzq1TDZsK9qwr"]],[["خطوات وفُرُجات", "PLgqtKVxUxe2pVu8HKkGgr5WtnBvvCTrc0"], ["استهدى بالله", "PLDx-TfVnfCNL3PlA89afYPRpOkGaDW5Y7"], ["كلمات", "PLgqtKVxUxe2pzPJogmu7pKQATSI4eIBAb"], ["عاطف وعواطف", "PLgqtKVxUxe2qpel-4w_86GcoWTMmjxPc-"], ["هذه أخلاقنا", "PLgqtKVxUxe2rlwiOjm2m4ancDGvbukEEF"]],[["أصول الانحراف", "PLnpYU8_AiEPe-LWjIO3XFXbfQer-fNd8f"], ["تفسير سورة يوسف", "PLnpYU8_AiEPeN5vuGrOEsiZYE0jlCDSD2"], ["تفسير جزء عم", "PLnpYU8_AiEPdZtOcZemEHETeOjWakJpKE"], ["تفسير جزء تبارك", "PLnpYU8_AiEPeRwRLwExs7WaNRt3Y5rn7b"], ["تفسير سورة الأنعام", "PLnpYU8_AiEPe0CdoAZhh03fpX7PEGIpMv"], ["عن القرآن", "PLnpYU8_AiEPewP5IKNKO2Wr8x_s6LG6b5"]],[["الوعد الحق", "PLFzyqyyhV5xs0pbpsZk9Pm91Hr8YeOPa7"], ["الوعد الحق ٢", "PLRv-lMOW4L1b7TZjvmeNwyuyS9Pfq1wyN"], ["صفوة الصفوة", "PLK1ELaFuJHm-YyQLAfa9LoS-mg83HEOLS"], ["صحيح البخاري", "PL8AwU4u3Pp7r6IxYwnOD7ofEDM0yC36Tj"], ["الدار الآخرة", "PLjZE7b67BCljCG_fa1xx5qNPrdwaeyakM"], ["مع القرآن", "PL7PzPXcv-qiyKo3RXOQjBR_ehPCx4RYkx"]],[["شرح موطأ الإمام مالك", "PL6M13Enga-0Rdh8UelUx3Xk6pQuPvBs4h"], ["مجالس الموطأ - كتاب الجامع", "PLFkuO76ICjPmWI-3Se9r7zv-jlPqzkX6Q"], ["فقه الصيام", "PLpwiNeLcBUsi_cWkdG0hXiOxy6Zu6qZsL"], ["تفسير سور من القرآن", "PLLV0hvhR4arHiFR3Y8Lio28ciVeudZGd3"], ["شرح لامية العرب", "PLPCoL01jsMJCv7gZ1lNqNz4tlE2fTK9ae"]],[["سلسلة الالتزام", "PLdz2DDPbLvSt_opkLwvDJA95qX1eFtOYw"], ["تذوق العبادات", "PLSFJcWy6euuDj6XSqBM-MmKhCyrXK_ywv"], ["سلسلة الزواج", "PL_vRbht231fsl1akq49Jm9KNOTPSwC8_x"], ["أئمة الهدى", "PLUpy9oygSK6Y"]],[["المصحف المرتل", "PLlKm4DLofvXDGTmi7zpNvlrQAp8IShLan"], ["الفقه الميسر - الصيام", "PL-_WsZQG58R8QEVVJneJleqiMrpocMsOh"], ["نعيم أهل الجنة", "PL-_WsZQG58R-AgXmhw_1OOK60cnX9ljm7"]]);
+S.push({n:'الشيخ الشعراوي',t:{}},{n:'الشيخ أمجد سمير',t:{}},{n:'الشيخ بدر المشاري',t:{}},{n:'الشيخ عثمان الخميس',t:{}},{n:'الشيخ حازم شومان',t:{}},{n:'الشيخ محمد حسان',t:{}},{n:'الشيخ أحمد العزب',t:{}},{n:'الشيخ أحمد عامر',t:{}},{n:'الشيخ محمد الغليظ',t:{}},{n:'الشيخ أحمد عبد المنعم',t:{}},{n:'الشيخ عمر عبد الكافي',t:{}},{n:'الشيخ سعيد الكملي',t:{}},{n:'الشيخ أحمد العربي',t:{}},{n:'الشيخ خالد إسماعيل',t:{}});
+SERIES_EXTRA[3].unshift(['⚖️ الفتاوى','PLtwMfq5m1jTItr1p23wsiK-ycitF1FANg']);SERIES_EXTRA[7].unshift(['⚖️ الفتاوى','PLqlSFkaa7jMQ5xX5IYouS5BGEmcsI8ez1']);
+let PLNAME={};
+function series(i){let seen={},list=[];
+SERIES_EXTRA[i].forEach(x=>{if(!seen[x[1]]){seen[x[1]]=1;list.push(x)}});
+Object.values(S[i].t).forEach(v=>v[0].forEach(p=>{if(!seen[p[0]]){seen[p[0]]=1;list.push([null,p[0]])}}));
+if(SERIES_EXTRA[i][0])list.unshift(['💔 دروس مؤثرة',SERIES_EXTRA[i][0][1]]);
+app.innerHTML=`<button onclick="home()">→ رجوع للرئيسية</button><h2>📚 سلاسل ${S[i].n}</h2><p>اختر سلسلة، هتلاقي جواها دروسها بس</p>`+
+list.map((x,j)=>`<div class="lesson" id="ser${j}" onclick="lessons('${S[i].n} - '+(PLNAME['${x[1]}']||'${x[0]||'سلسلة'}'),[['${x[1]}',200]],200)">📂 ${x[0]||PLNAME[x[1]]||'جاري تحميل اسم السلسلة...'}</div>`).join('');
+list.forEach((x,j)=>{if(x[0]||PLNAME[x[1]])return;
+fetch('https://noembed.com/embed?url='+encodeURIComponent('https://www.youtube.com/playlist?list='+x[1])).then(r=>r.json()).then(j2=>{PLNAME[x[1]]=j2.title||'سلسلة';let e=document.getElementById('ser'+j);if(e)e.textContent='📂 '+PLNAME[x[1]]}).catch(()=>{})})}
+function lessons(title,list,count){cur={title,list,count};idx=-1;shown=30;render()}
+function srcFor(i){let a=cur.list;if(typeof a==='string')return 'https://www.youtube.com/embed/videoseries?list='+a+'&index='+(i+1)+'&rel=0&playsinline=1&autoplay=1';for(const [l,c] of a){if(i<c)return 'https://www.youtube.com/embed/videoseries?list='+l+'&index='+(i+1)+'&rel=0&playsinline=1&autoplay=1';i-=c}return ''}
+
+let TITLES={},LOADING={};
+function segs(){return typeof cur.list==='string'?[[cur.list,cur.count]]:cur.list}
+function titleFor(i){for(const [l,c] of segs()){if(i<c)return (TITLES[l]||[])[i];i-=c}return ''}
+async function fetchTitles(l){
+try{let r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent('https://www.youtube.com/feeds/videos.xml?playlist_id='+l));let x=await r.text();
+let d=new DOMParser().parseFromString(x,'text/xml');let a=[...d.querySelectorAll('entry>title')].map(e=>e.textContent);if(a.length)return a}catch(e){}
+for(let b of ['https://pipedapi.kavin.rocks/playlists/','https://pipedapi.adminforge.de/playlists/','https://api.piped.yt/playlists/']){
+try{let r=await fetch(b+l);let j=await r.json();let a=(j.relatedStreams||[]).map(v=>v.title);if(a.length)return a}catch(e){}}
+for(let b of ['https://inv.nadeko.net/api/v1/playlists/','https://invidious.nerdvpn.de/api/v1/playlists/']){
+try{let r=await fetch(b+l);let j=await r.json();let a=(j.videos||[]).map(v=>v.title);if(a.length)return a}catch(e){}}
+try{let r=await fetch('https://yt.lemnoslife.com/noKey/playlistItems?part=snippet&playlistId='+l);let j=await r.json();let a=[];(j.items||[]).forEach(it=>{let sn=it.snippet||{};a[sn.position??a.length]=sn.title});if(a.length)return a}catch(e){}
+return []}
+async function loadTitles(){for(const [l] of segs()){if(TITLES[l]||LOADING[l])continue;LOADING[l]=1;
+let cached=localStorage.getItem('titles_'+l);TITLES[l]=cached?JSON.parse(cached):await fetchTitles(l);
+if(TITLES[l].length)localStorage.setItem('titles_'+l,JSON.stringify(TITLES[l]));
+if(segs().length==1&&TITLES[l].length&&cur.count!=TITLES[l].length){cur.count=TITLES[l].length;cur.list=[[l,cur.count]];render();return}
+document.querySelectorAll('.lesson[data-i]').forEach(e=>{let i=+e.dataset.i,t=titleFor(i);if(t)e.textContent='▶ '+(i+1)+'. '+t})}}
+function render(){let h=`<button onclick="home()">→ رجوع للرئيسية</button><h2>${cur.title}</h2>`;
+h+= idx<0?'<div class="lesson">اختر درساً من القائمة للتشغيل هنا 👇</div>':`<iframe src="${srcFor(idx)}" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media;picture-in-picture" allowfullscreen></iframe><div class="row"><button onclick="play(${idx-1})">الدرس اللي قبله</button><button onclick="play(${idx+1})">الدرس اللي بعده</button></div>`;
+h+=`<input id="q" placeholder="ابحث باسم الدرس أو رقمه..." oninput="filter(this.value)"><div id="list">`;
+for(let i=0;i<Math.min(shown,cur.count);i++)h+=`<div class="lesson ${i==idx?'on':''}" data-n="${i+1}" data-i="${i}" onclick="play(${i})">▶ ${i+1}. ${titleFor(i)||'جاري تحميل اسم الدرس...'}</div>`;
+h+='</div>';if(shown<cur.count)h+=`<button style="width:100%" onclick="shown+=30;render()">عرض المزيد</button>`;
+app.innerHTML=h;loadTitles()}
+function play(i){if(i<0||i>=cur.count)return;idx=i;render();window.scrollTo(0,0)}
+function filter(v){document.querySelectorAll('.lesson[data-n]').forEach(e=>e.style.display=(e.dataset.n.includes(v)||e.textContent.includes(v))?'':'none')}
+let MP=+localStorage.getItem('mpage')||1;
+const SURAHS="الفاتحة البقرة آل_عمران النساء المائدة الأنعام الأعراف الأنفال التوبة يونس هود يوسف الرعد إبراهيم الحجر النحل الإسراء الكهف مريم طه الأنبياء الحج المؤمنون النور الفرقان الشعراء النمل القصص العنكبوت الروم لقمان السجدة الأحزاب سبأ فاطر يس الصافات ص الزمر غافر فصلت الشورى الزخرف الدخان الجاثية الأحقاف محمد الفتح الحجرات ق الذاريات الطور النجم القمر الرحمن الواقعة الحديد المجادلة الحشر الممتحنة الصف الجمعة المنافقون التغابن الطلاق التحريم الملك القلم الحاقة المعارج نوح الجن المزمل المدثر القيامة الإنسان المرسلات النبأ النازعات عبس التكوير الانفطار المطففين الانشقاق البروج الطارق الأعلى الغاشية الفجر البلد الشمس الليل الضحى الشرح التين العلق القدر البينة الزلزلة العاديات القارعة التكاثر العصر الهمزة الفيل قريش الماعون الكوثر الكافرون النصر المسد الإخلاص الفلق الناس".split(' ');
+const SPAGE=[1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,282,293,305,312,322,332,342,350,359,367,377,385,396,404,411,415,418,428,434,440,446,453,458,467,477,483,489,496,499,502,507,511,515,518,520,523,526,528,531,534,537,542,545,549,551,553,554,556,558,560,562,564,566,568,570,572,574,575,577,578,580,582,583,585,586,587,587,588,589,590,591,591,592,593,594,595,596,597,598,598,599,599,600,600,601,601,602,602,602,603,603,603,604,604,604];
+function mushaf(p){MP=Math.min(604,Math.max(1,p||MP));localStorage.setItem('mpage',MP);
+app.innerHTML=`<div class="mush"><div class="frame" id="mframe"><img alt="صفحة ${MP}" src="https://cdn.jsdelivr.net/gh/SakinaDevGroup/mushaf-tajweed-cdn@main/light/p${MP}.png" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/SakinaDevGroup/mushaf-tajweed-cdn/main/light/p${MP}.png'"></div>
+<div id="mverses" style="display:none;max-height:32dvh;overflow:auto;background:#fff;padding:10px;line-height:2.1;font-size:19px;text-align:justify"></div>
+<div class="bar"><select id="mrec" style="flex:2;padding:10px"><option value="ar.alafasy">مشاري العفاسي</option><option value="ar.husary">محمود الحصري</option><option value="ar.minshawi">محمد المنشاوي</option><option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد</option><option value="ar.mahermuaiqly">ماهر المعيقلي</option><option value="ar.ahmedajamy">أحمد العجمي</option><option value="ar.hanirifai">هاني الرفاعي</option></select><button onclick="playPage()">🔊 اسمع الصفحة</button><button onclick="stopPage()">⏹ وقّف</button></div>
+<div class="legend"><span>🔴 مد ٦ حركات لزوماً</span><span>🟠 مد ٢ أو ٤ أو ٦ جوازاً</span><span>🟢 إخفاء وغنة</span><span>🔵 تفخيم وقلقلة</span><span>⚪ إدغام وما لا يُلفظ</span></div>
+<div class="bar"><button onclick="home()">→ الرئيسية</button><button onclick="mushaf(MP+1)">الصفحة اللي بعدها ◀</button><input id="mpn" type="number" min="1" max="604" value="${MP}" onchange="mushaf(+this.value)"><button onclick="mushaf(MP-1)">▶ اللي قبلها</button></div>
+<div class="bar"><select id="msur" style="flex:1;padding:10px" onchange="mushaf(SPAGE[this.value])">${SURAHS.map((n,i)=>`<option value="${i}">سورة ${n.replace('_',' ')}</option>`).join('')}</select></div></div>`;
+let x0=null,f=document.getElementById('mframe');
+f.ontouchstart=e=>x0=e.touches[0].clientX;
+f.ontouchend=e=>{let d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)mushaf(MP+(d>0?1:-1))};
+new Image().src=`https://cdn.jsdelivr.net/gh/SakinaDevGroup/mushaf-tajweed-cdn@main/light/p${Math.min(604,MP+1)}.png`}
+
+let MA=null,MV=[],MI=0,MT=null;
+async function loadVerses(){let r=await fetch('https://api.alquran.cloud/v1/page/'+MP+'/quran-uthmani');let j=await r.json();MV=j.data.ayahs;
+let d=document.getElementById('mverses');d.style.display='block';
+d.innerHTML=MV.map((a,i)=>`<span id="ay${i}" onclick="ayahMenu(${i})" style="cursor:pointer;border-radius:8px;padding:2px">${a.text.split(' ').map((w,k)=>`<span id="w${i}_${k}">${w}</span>`).join(' ')} ﴿${a.numberInSurah}﴾</span> `).join('')+'<div id="abox" style="background:#eef7ee;border-radius:12px;padding:10px;font-size:16px;line-height:1.9"></div>'}
+async function playPage(){if(!MV.length||MV[0].page!=MP)await loadVerses();MI=0;playAyah()}
+function playAyah(){stopPage(true);if(MI>=MV.length)return;let a=MV[MI];
+document.querySelectorAll('#mverses>span').forEach(e=>e.style.background='');
+let el=document.getElementById('ay'+MI);if(el){el.style.background='#fff3b0';el.scrollIntoView({block:'center'})}
+MA=new Audio('https://cdn.islamic.network/quran/audio/128/'+document.getElementById('mrec').value+'/'+a.number+'.mp3');
+MA.onloadedmetadata=()=>{let words=a.text.split(' ').length,step=MA.duration*1000/words,k=0;
+MT=setInterval(()=>{document.querySelectorAll('#ay'+MI+' span').forEach(e=>e.style.background='');
+let w=document.getElementById('w'+MI+'_'+k);if(w)w.style.background='#7bd88f';k++;if(k>=words)clearInterval(MT)},step)};
+MA.onended=()=>{MI++;playAyah()};MA.play()}
+function stopPage(keep){if(MA){MA.pause();MA=null}if(MT)clearInterval(MT)}
+function ayahMenu(i){MI=i;let a=MV[i];document.getElementById('abox').innerHTML=`<b>سورة ${a.surah.name} - آية ${a.numberInSurah}</b><div class="row"><button onclick="ayahInfo(${i},'ar.muyassar','التفسير الميسر')">📖 التفسير</button><button onclick="ayahInfo(${i},'en.asad','الترجمة')">🌍 الترجمة</button><button onclick="playAyah()">🔊 السماع</button></div><div id="ainfo"></div>`}
+async function ayahInfo(i,ed,label){let e=document.getElementById('ainfo');e.textContent='جاري التحميل...';
+try{let r=await fetch('https://api.alquran.cloud/v1/ayah/'+MV[i].number+'/'+ed);let j=await r.json();e.innerHTML='<b>'+label+':</b> '+j.data.text}catch(_){e.textContent='حصلت مشكلة في التحميل، جرّب تاني'}}
+let TS={surah:1,ayahs:[],i:0,mode:'tasm'};
+function tasmee(){app.innerHTML=`<button onclick="${MODE=='kids'?'kids':'home'}()">→ رجوع</button><h2>🎙️ تسميع وحفظ القرآن</h2>
+<div class="row"><select id="tsur" style="flex:2;padding:12px;font-size:16px">${SURAHS.map((n,i)=>`<option value="${i+1}">سورة ${n.replace('_',' ')}</option>`).join('')}</select></div>
+<div class="grid" style="grid-template-columns:repeat(3,1fr)">
+<div class="card" onclick="tmode('hifz')"><span class="ic">🔁</span>حفظ وتكرار</div>
+<div class="card" onclick="tmode('tasm')"><span class="ic">🎙️</span>تسميع</div>
+<div class="card" onclick="tmode('tasheeh')"><span class="ic">✅</span>تصحيح تلاوة</div></div>
+<div id="tbody" class="lesson" style="line-height:2.1;font-size:20px;text-align:center">اختر السورة وطريقة من فوق 👆</div>`}
+async function tmode(m){TS.mode=m;TS.surah=+document.getElementById('tsur').value;TS.i=0;
+let b=document.getElementById('tbody');b.textContent='جاري تحميل السورة...';
+try{let r=await fetch('https://api.alquran.cloud/v1/surah/'+TS.surah+'/quran-uthmani');let j=await r.json();TS.ayahs=j.data.ayahs;tshow()}
+catch(_){b.textContent='حصلت مشكلة في التحميل، جرّب تاني'}}
+function tshow(){let a=TS.ayahs[TS.i];if(!a){document.getElementById('tbody').innerHTML='🎉 خلصت السورة، بارك الله فيك<br><button onclick="tasmee()">سورة تانية</button>';return}
+let head=`<b>آية ${a.numberInSurah} من ${TS.ayahs.length}</b><br>`;
+if(TS.mode=='hifz')document.getElementById('tbody').innerHTML=head+a.text+` ﴿${a.numberInSurah}﴾<div class="row"><button onclick="tplay()">🔊 اسمع وكرر</button><button onclick="TS.i++;tshow()">الآية اللي بعدها ◀</button></div>`;
+else if(TS.mode=='tasheeh')document.getElementById('tbody').innerHTML=head+a.text+` ﴿${a.numberInSurah}﴾<div class="row"><button onclick="trec()">🎙️ اقرأ بصوتك</button><button onclick="tplay()">🔊 اسمع الصح</button></div><div id="tres"></div>`;
+else document.getElementById('tbody').innerHTML=head+'🙈 الآية مستخبية، سمّع من حفظك<div class="row"><button onclick="trec()">🎙️ ابدأ التسميع</button><button onclick="tpeek()">👀 ورّيني الآية</button></div><div id="tres"></div>'}
+function tpeek(){let a=TS.ayahs[TS.i];document.getElementById('tres').innerHTML=a.text+' ﴿'+a.numberInSurah+'﴾'}
+function tplay(){let a=TS.ayahs[TS.i];new Audio('https://cdn.islamic.network/quran/audio/128/ar.alafasy/'+a.number+'.mp3').play()}
+function tnorm(t){return t.replace(/[\u064B-\u065F\u0670]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^ء-ي ]/g,'').split(/\s+/).filter(Boolean)}
+function trec(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let res=document.getElementById('tres');
+if(!SR){res.innerHTML='⚠️ المتصفح ده مش بيدعم التسجيل الصوتي، افتح البرنامج من كروم';return}
+let rec=new SR();rec.lang='ar-SA';rec.interimResults=false;res.textContent='🎙️ بسمعك... اقرأ الآية';
+rec.onresult=e=>{let said=e.results[0][0].transcript;tscore(said)};
+rec.onerror=()=>res.textContent='⚠️ مسمعتش كويس، قرّب من الموبايل وجرّب تاني';
+rec.start()}
+function tscore(said){let a=TS.ayahs[TS.i],want=tnorm(a.text),got=tnorm(said),ok=0;
+let html=want.map(w=>{let good=got.includes(w);if(good)ok++;return `<span style="background:${good?'#c8f2c8':'#ffc9c9'};border-radius:6px;padding:1px 4px">${w}</span>`}).join(' ');
+let pct=Math.round(ok/want.length*100);
+document.getElementById('tres').innerHTML=`سمعتك بتقول: ${said}<br>${html}<br><b>${pct>=90?'🌟 ممتاز':pct>=70?'👍 كويس، راجع الكلمات الحمرا':'💪 حاول تاني'} - نتيجتك ${pct}%</b>
+<div class="row"><button onclick="trec()">🎙️ سمّع تاني</button><button onclick="tplay()">🔊 اسمع الصح</button><button onclick="TS.i++;tshow()">اللي بعدها ◀</button></div>`}
+
+home();
+</script></body></html>
