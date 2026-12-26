@@ -769,7 +769,9 @@ function notifHelp(){let st=('Notification' in window)?Notification.permission:'
 let stTxt=st=='granted'?'✅ التنبيهات مفعلة عندك':st=='denied'?'⚠️ التنبيهات مقفولة من إعدادات التليفون':'لسه مش مفعلة';
 app.innerHTML='<button onclick="home()">→ رجوع</button><h2>🔔 تفعيل التنبيهات والأذان</h2>'
 +'<div class="lesson"><b>'+stTxt+'</b></div>'
-+'<button style="width:100%;padding:15px;font-size:17px" onclick="enableNotif()">🔔 فعّل التنبيهات دلوقتي</button><div id="notifMsg" style="margin:10px 0;font-weight:700"></div>'
++'<button style="width:100%;padding:15px;font-size:17px" onclick="enableNotif()">🔔 فعّل التنبيهات دلوقتي</button><div id="notifMsg" style="margin:10px 0;font-weight:700;line-height:2"></div>'
++'<button style="width:100%;padding:13px" onclick="testAdhan()">🕌 جرّب صوت الأذان</button>'
++'<button style="width:100%;padding:13px;margin-top:8px" onclick="notifHelp()">🔄 حدّث الحالة</button>'
 +'<div class="lesson" style="line-height:2">لو دوست ومحصلش حاجة أو قالك مقفولة، فعّلها من التليفون نفسه:<br>'
 +'١- افتح <b>إعدادات التليفون</b> ⚙️<br>٢- ادخل <b>التطبيقات</b><br>٣- اختر <b>مِنهاج</b> (أو كروم لو فاتح من المتصفح)<br>'
 +'٤- ادخل <b>الإشعارات</b> وفعّلها ✅<br>٥- ارجع هنا ودوس <b>فعّل التنبيهات دلوقتي</b> تاني<br><br>'
@@ -1006,20 +1008,32 @@ document.getElementById('tres').innerHTML=`سمعتك بتقول: ${said}<br>${h
 function searchApp(q){q=q.trim();document.querySelectorAll('#app .card').forEach(c=>{c.style.display=!q||c.textContent.includes(q)?'':'none'})}
 let ADHAN=new Audio('https://archive.org/download/adhan.notifications/nasser-al-qatami.mp3');ADHAN.onerror=()=>{ADHAN.src='https://cdn.aladhan.com/audio/adhans/a1.mp3'};
 async function enableNotif(){
- let msg=document.getElementById('notifMsg'),btn=document.getElementById('notifBtn');
- function say(t){if(msg)msg.textContent=t}
+ let msg=document.getElementById('notifMsg');
+ function say(t){if(msg){msg.innerHTML=t;msg.scrollIntoView({behavior:'smooth',block:'center'})}}
  say('⏳ جاري التفعيل...');
- try{
-  if(!('Notification' in window)){say('⚠️ افتح البرنامج من أيقونته بعد التثبيت عشان التنبيهات تشتغل');return}
-  if(Notification.permission==='denied'){say('⚠️ التنبيهات مقفولة من إعدادات الموبايل: افتح إعدادات التطبيق وفعّل الإشعارات وبعدين دوس هنا تاني');return}
-  let perm=Notification.permission; if(perm==='default'){perm=await Promise.race([Notification.requestPermission(),new Promise(r=>setTimeout(()=>r(Notification.permission),4000))])}
-  if(perm!=='granted'){say('⚠️ لازم توافق على السماح بالإشعارات عشان الأذان يوصلك');return}
-  localStorage.setItem('notif','1');if(btn)btn.textContent='✅ التنبيهات شغالة';
-  say('✅ اتفعلت! هيوصلك تنبيه تجريبي دلوقتي، وبعدها الأذان والأذكار في مواعيدها');
-  try{let reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,rej)=>setTimeout(rej,3000))]);await reg.showNotification('مِنهاج',{body:'✅ التنبيهات والأذان شغالين، هيوصلك تنبيه بكل صلاة',icon:'icon-192.png',badge:'icon-192.png',data:{go:'azkar'}})}catch(e){try{new Notification('مِنهاج',{body:'✅ التنبيهات والأذان شغالين'})}catch(x){}}
-  scheduleAll(false);
- }catch(e){say('⚠️ حصلت مشكلة، جرّب تاني واتأكد إنك فاتح من أيقونة البرنامج')}
+ if(!('Notification' in window)){say('⚠️ التليفون مش مدي البرنامج صلاحية التنبيهات أصلًا.<br>افتح <b>إعدادات التليفون ← التطبيقات ← مِنهاج ← الإشعارات</b> وفعّلها، وبعدين ارجع دوس هنا تاني.');return}
+ if(Notification.permission==='denied'){say('⚠️ التنبيهات <b>مقفولة من إعدادات التليفون</b>، والبرنامج مش هيقدر يفتحها لوحده.<br>افتح <b>إعدادات التليفون ← التطبيقات ← مِنهاج ← الإشعارات</b> وفعّلها ✅ وبعدين ارجع هنا ودوس <b>فعّل التنبيهات دلوقتي</b> تاني.');return}
+ let perm=Notification.permission;
+ if(perm==='default'){
+  say('⏳ هيظهرلك سؤال السماح بالإشعارات، دوس <b>سماح / Allow</b>...');
+  perm=await new Promise(res=>{let done=false;
+   let finish=v=>{if(!done){done=true;res(v)}};
+   try{let r=Notification.requestPermission(finish);if(r&&r.then)r.then(finish)}catch(e){finish(Notification.permission)}
+   setTimeout(()=>finish(Notification.permission),15000)});
+ }
+ if(perm!=='granted'){say('⚠️ لسه مفيش سماح، وده معناه إن إشعارات البرنامج مقفولة من التليفون نفسه فالسؤال مظهرش.<br>اعمل كده بالترتيب:<br>١- افتح <b>إعدادات التليفون</b> ⚙️<br>٢- ادخل <b>التطبيقات</b> واختار <b>مِنهاج</b><br>٣- ادخل <b>الإشعارات</b> وفعّلها ✅<br>٤- ارجع هنا ودوس <b>فعّل التنبيهات دلوقتي</b> تاني');return}
+ localStorage.setItem('notif','1');
+ say('✅ <b>اتفعّلت!</b> هيوصلك تنبيه تجريبي دلوقتي، وبعدها الأذان والأذكار في مواعيدها.');
+ try{let reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,rej)=>setTimeout(rej,3000))]);
+ await reg.showNotification('مِنهاج',{body:'✅ التنبيهات والأذان شغالين، هيوصلك تنبيه بكل صلاة',icon:'icon-192.png',badge:'icon-192.png',data:{go:'azkar'}})}
+ catch(e){try{new Notification('مِنهاج',{body:'✅ التنبيهات والأذان شغالين'})}catch(x){}}
+ scheduleAll(false);
+ setTimeout(notifHelp,2500);
 }
+function testAdhan(){let msg=document.getElementById('notifMsg');
+ADHAN.currentTime=0;ADHAN.play().then(()=>{if(msg)msg.innerHTML='🕌 ده صوت الأذان بصوت الشيخ ناصر القطامي، دوس تاني عشان توقفه';
+ADHAN.onclick=null}).catch(()=>{if(msg)msg.innerHTML='⚠️ الصوت مشتغلش، اتأكد إن صوت التليفون مفتوح وجرّب تاني'});
+if(!ADHAN.paused&&ADHAN.currentTime>1){ADHAN.pause();ADHAN.currentTime=0;if(msg)msg.innerHTML='⏸️ وقفنا الأذان'}}
 async function getPos(){
  let pos=await new Promise(res=>{if(!navigator.geolocation)return res(null);
   navigator.geolocation.getCurrentPosition(p=>res(p.coords),()=>res(null),{timeout:6000,maximumAge:300000})});
